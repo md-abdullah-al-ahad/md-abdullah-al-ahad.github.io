@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Md. Abdullah Al Ahad — Software Engineer &amp; TinyML Researcher</title>
+    <meta
+      name="description"
+      content="Single-page broadsheet portfolio of Md. Abdullah Al Ahad: Software Engineer at iBrella, IEEE ICCIT 2026 TinyML and low-bit quantization researcher, and CSE student at RUET."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="desk">
+      <main class="newspaper">
+        <div class="content-wrap">
+          <!-- TOP BAR -->
+          <div class="topbar">
+            <span class="topbar-motto" id="topbar-motto"></span>
+            <span class="topbar-date" id="topbar-date"></span>
+            <span class="topbar-edition" id="topbar-edition"></span>
+          </div>
+
+          <!-- MASTHEAD -->
+          <header class="masthead">
+            <div class="masthead-rule-top"></div>
+            <div class="masthead-rule-thin"></div>
+            <h1 class="masthead-flag" id="masthead-name">Md. Abdullah Al Ahad</h1>
+            <div class="masthead-meta">
+              <span id="tagline-left"></span>
+              <span class="masthead-meta-center" id="tagline-center"></span>
+              <span id="tagline-right"></span>
+            </div>
+          </header>
+
+          <!-- SINGLE-VIEWPORT 3-COLUMN BROADSHEET -->
+          <section class="broadsheet" aria-label="Front page portfolio">
+            <!-- LEFT COLUMN -->
+            <div class="col col-left">
+              <article class="lead-story">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Lead Research Dispatch</span>
+                  <span class="section-label-rule"></span>
+                </div>
+
+                <span class="kicker" id="lead-kicker"></span>
+                <h2 class="headline-lead">
+                  <button type="button" class="headline-btn" id="lead-headline-btn"></button>
+                </h2>
+                <p class="body-text dropcap" id="lead-summary"></p>
+                <div class="lead-links">
+                  <button type="button" class="inline-link-btn" id="lead-bulletin-btn">
+                    Read Full Bulletin &rarr;
+                  </button>
+                  <a
+                    id="lead-repo-link"
+                    href="#"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-link"
+                  >
+                    GitHub Benchmark &#8599;
+                  </a>
+                </div>
+              </article>
+
+              <hr class="rule-double" />
+
+              <div class="projects-block">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Selected Works</span>
+                  <span class="section-label-rule"></span>
+                </div>
+                <div class="dispatch-stack" id="projects-list"></div>
+              </div>
+            </div>
+
+            <div class="col-divider" aria-hidden="true"></div>
+
+            <!-- CENTER COLUMN -->
+            <div class="col col-center">
+              <figure class="portrait-box">
+                <div class="portrait-frame">
+                  <img id="portrait-img" src="./portrait.jpg" alt="Md. Abdullah Al Ahad" class="portrait-img" />
+                </div>
+                <figcaption class="portrait-caption" id="portrait-caption"></figcaption>
+              </figure>
+
+              <p class="power-line" id="power-line"></p>
+
+              <div class="stats-strip" id="stats-strip"></div>
+
+              <div class="ledger-box" data-title="At A Glance" id="ledger-box"></div>
+
+              <div class="pull-quote">
+                <p id="research-quote"></p>
+                <cite id="research-quote-cite"></cite>
+              </div>
+
+              <div class="tools-block">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Core Repertoire</span>
+                  <span class="section-label-rule"></span>
+                </div>
+                <div class="tools-grid" id="tools-grid"></div>
+              </div>
+            </div>
+
+            <div class="col-divider" aria-hidden="true"></div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col col-right">
+              <div class="experience-block">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Chronology</span>
+                  <span class="section-label-rule"></span>
+                </div>
+                <div class="timeline-list" id="experience-list"></div>
+              </div>
+
+              <hr class="rule-thin" />
+
+              <div class="honors-block">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Honors &amp; Recognition</span>
+                  <span class="section-label-rule"></span>
+                </div>
+                <ul class="honors-list" id="honors-list"></ul>
+              </div>
+
+              <hr class="rule-thin" />
+
+              <div class="correspondence-block">
+                <div class="section-label">
+                  <span class="section-label-rule"></span>
+                  <span class="section-label-text">Classifieds &amp; Records</span>
+                  <span class="section-label-rule"></span>
+                </div>
+                <div class="classifieds-grid" id="classifieds-grid"></div>
+                <a
+                  id="cv-download-btn"
+                  href="./CV.pdf"
+                  download="Md_Abdullah_Al_Ahad_CV.pdf"
+                  class="gazette-btn btn-primary cv-cta"
+                >
+                  Download Full Curriculum Vitae (PDF) &darr;
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- COLOPHON FOOTER -->
+          <footer class="footer">
+            <span>MD. ABDULLAH AL AHAD &middot; RAJSHAHI BUREAU</span>
+            <span class="footer-hint">Select any dispatch or chronology item for the full bulletin</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- IN-PAGE BULLETIN MODAL -->
+    <div
+      id="bulletin-backdrop"
+      class="bulletin-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bulletin-title"
+      hidden
+    >
+      <article class="bulletin-sheet" id="bulletin-sheet">
+        <div class="bulletin-topbar">
+          <span class="bulletin-kicker" id="bulletin-kicker"></span>
+          <button type="button" class="bulletin-close" id="bulletin-close" aria-label="Close dispatch">
+            Close [ESC]
+          </button>
+        </div>
+        <h2 id="bulletin-title" class="bulletin-title"></h2>
+        <p class="bulletin-subtitle" id="bulletin-subtitle"></p>
+        <p class="bulletin-summary" id="bulletin-summary"></p>
+
+        <div class="bulletin-section" id="bulletin-highlights-wrap">
+          <h3 class="bulletin-section-heading">Key Notes &amp; Record</h3>
+          <ul class="bulletin-list" id="bulletin-highlights"></ul>
+        </div>
+
+        <div class="bulletin-section" id="bulletin-tech-wrap">
+          <h3 class="bulletin-section-heading">Tools &amp; Methods</h3>
+          <div class="bulletin-tags" id="bulletin-tags"></div>
+        </div>
+
+        <p class="bulletin-note" id="bulletin-note" hidden></p>
+        <div class="bulletin-actions" id="bulletin-actions" hidden></div>
+      </article>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,987 @@
+:root {
+  --ink: #1a1008;
+  --ink-muted: #433222;
+  --paper: #f0e6c8;
+  --paper-dark: #e2d3aa;
+  --paper-darker: #c8b384;
+  --accent: #8b1a1a;
+  --shadow: rgba(26, 16, 8, 0.22);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  color: var(--ink);
+  background: #b8a070;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0, 0, 0, 0.03) 28px, rgba(0, 0, 0, 0.03) 29px),
+    repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(0, 0, 0, 0.03) 28px, rgba(0, 0, 0, 0.03) 29px);
+}
+
+/* Subtle paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.075'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ══ SINGLE-VIEWPORT DESK & SHEET ══ */
+.desk {
+  width: 100%;
+  height: 100dvh;
+  padding: clamp(6px, 1vh, 14px) clamp(8px, 1.3vw, 18px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.newspaper {
+  width: 100%;
+  max-width: 1340px;
+  height: 100%;
+  background: var(--paper);
+  border: 1px solid rgba(26, 16, 8, 0.35);
+  box-shadow:
+    0 4px 8px var(--shadow),
+    0 12px 38px rgba(0, 0, 0, 0.32),
+    inset 0 0 70px rgba(180, 140, 60, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Aged corner vignette */
+.newspaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(80, 50, 10, 0.16) 0%, transparent 38%),
+    radial-gradient(ellipse at 100% 0%, rgba(80, 50, 10, 0.13) 0%, transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(80, 50, 10, 0.18) 0%, transparent 38%),
+    radial-gradient(ellipse at 100% 100%, rgba(80, 50, 10, 0.16) 0%, transparent 38%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content-wrap {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+/* ══ TOPBAR ══ */
+.topbar {
+  border-bottom: 1px solid var(--ink);
+  padding: 4px clamp(14px, 2vw, 26px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.65rem, 0.8vw, 0.76rem);
+  letter-spacing: 0.03em;
+}
+.topbar-motto { font-style: italic; }
+
+/* ══ MASTHEAD ══ */
+.masthead {
+  padding: clamp(6px, 0.9vh, 11px) clamp(14px, 2vw, 26px) clamp(5px, 0.8vh, 9px);
+  text-align: center;
+  border-bottom: 3px double var(--ink);
+}
+
+.masthead-rule-top {
+  height: 3px;
+  background: var(--ink);
+  margin-bottom: 2px;
+}
+
+.masthead-rule-thin {
+  height: 1px;
+  background: var(--ink);
+  margin-bottom: clamp(4px, 0.7vh, 8px);
+}
+
+.masthead-flag {
+  font-family: 'Grenze Gotisch', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.05rem, min(4.3vw, 5.4vh), 3.5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  color: var(--ink);
+  letter-spacing: 0.015em;
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.08);
+}
+
+.masthead-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.66rem, 0.82vw, 0.8rem);
+  margin-top: clamp(4px, 0.6vh, 7px);
+  padding-top: 4px;
+  border-top: 1px solid var(--ink);
+  color: var(--ink-muted);
+}
+
+.masthead-meta-center {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ══ 3-COLUMN BROADSHEET BODY ══ */
+.broadsheet {
+  display: grid;
+  grid-template-columns: 1.18fr 1px 0.86fr 1px 1.12fr;
+  gap: 0 clamp(10px, 1.3vw, 18px);
+  padding: clamp(8px, 1.2vh, 14px) clamp(14px, 2vw, 26px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  overflow: hidden;
+  gap: clamp(6px, 0.9vh, 11px);
+}
+
+.col-divider {
+  background: rgba(26, 16, 8, 0.45);
+  width: 1px;
+  height: 100%;
+}
+
+/* ══ EDITORIAL LABELS & RULES ══ */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(4px, 0.6vh, 7px);
+}
+
+.section-label-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--ink);
+}
+
+.section-label-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.6rem, 0.72vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rule-double {
+  border: 0;
+  border-top: 3px double var(--ink);
+  margin: 0;
+}
+
+.rule-thin {
+  border: 0;
+  border-top: 1px solid rgba(26, 16, 8, 0.4);
+  margin: 0;
+}
+
+/* ══ LEFT COLUMN: LEAD STORY & PROJECTS ══ */
+.lead-story {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.6vh, 7px);
+}
+
+.kicker {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.6rem, 0.72vw, 0.69rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.headline-lead {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.02rem, min(1.55vw, 2.15vh), 1.42rem);
+  font-weight: 900;
+  line-height: 1.14;
+}
+
+.headline-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.headline-btn:hover {
+  color: var(--accent);
+}
+
+.body-text {
+  font-size: clamp(0.68rem, min(0.84vw, 1.32vh), 0.8rem);
+  line-height: 1.44;
+  text-align: justify;
+  color: var(--ink);
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.35em;
+  line-height: 0.82;
+  padding-right: 5px;
+  padding-top: 3px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.lead-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.inline-link-btn,
+.inline-link {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.68rem, 0.78vw, 0.76rem);
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.inline-link-btn:hover,
+.inline-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.projects-block {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.dispatch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vh, 10px);
+  flex: 1;
+}
+
+.dispatch-card {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background: rgba(255, 250, 238, 0.36);
+  border: 1px solid rgba(26, 16, 8, 0.45);
+  border-left: 3px solid var(--ink);
+  padding: clamp(7px, 0.95vh, 11px) clamp(9px, 1vw, 12px);
+  cursor: pointer;
+  color: var(--ink);
+  transition: background-color 0.15s ease, border-left-color 0.15s ease, transform 0.15s ease;
+}
+
+.dispatch-card:hover {
+  background: rgba(255, 250, 238, 0.72);
+  border-left-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.dispatch-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.dispatch-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.8rem, min(1.02vw, 1.55vh), 0.96rem);
+  font-weight: 700;
+}
+
+.dispatch-card-tag {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.62rem, 0.74vw, 0.7rem);
+  font-style: italic;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.dispatch-card-summary {
+  font-size: clamp(0.65rem, min(0.78vw, 1.24vh), 0.76rem);
+  line-height: 1.38;
+  color: var(--ink-muted);
+}
+
+.dispatch-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dotted rgba(26, 16, 8, 0.28);
+}
+
+.dispatch-card-tech {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.6rem, 0.7vw, 0.68rem);
+  color: var(--ink-muted);
+}
+
+.dispatch-card-more {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.62rem, 0.72vw, 0.7rem);
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ══ CENTER COLUMN: PORTRAIT + STATS + LEDGER + QUOTE + TOOLS ══ */
+.col-center {
+  align-items: center;
+  text-align: center;
+}
+
+.portrait-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-frame {
+  height: clamp(148px, min(18vw, 27vh), 226px);
+  aspect-ratio: 4 / 5;
+  border: 2px solid var(--ink);
+  padding: 3px;
+  background: var(--paper-dark);
+  box-shadow: 2px 2px 0 rgba(26, 16, 8, 0.25);
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.portrait-caption {
+  margin-top: 4px;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.62rem, 0.74vw, 0.72rem);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.power-line {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.72rem, 0.88vw, 0.84rem);
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.stats-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: clamp(4px, 0.65vh, 7px) 0;
+}
+
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.stat-cell + .stat-cell {
+  border-left: 1px solid rgba(26, 16, 8, 0.35);
+}
+
+.stat-value {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.76rem, min(0.98vw, 1.5vh), 0.96rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.58rem, 0.68vw, 0.66rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 1px;
+}
+
+.ledger-box {
+  width: 100%;
+  border: 1px solid var(--ink);
+  padding: clamp(7px, 0.9vh, 10px) clamp(8px, 0.9vw, 11px) clamp(6px, 0.7vh, 8px);
+  position: relative;
+  background: rgba(217, 200, 158, 0.25);
+  text-align: left;
+  margin-top: 4px;
+}
+
+.ledger-box::before {
+  content: attr(data-title);
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 7px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(0.62rem, min(0.74vw, 1.18vh), 0.72rem);
+  padding: 2.5px 0;
+  border-bottom: 1px dotted rgba(26, 16, 8, 0.3);
+}
+
+.ledger-row:last-child {
+  border-bottom: 0;
+}
+
+.ledger-key {
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ledger-val {
+  text-align: right;
+  color: var(--ink);
+}
+
+.pull-quote {
+  width: 100%;
+  border-top: 1px solid rgba(26, 16, 8, 0.45);
+  border-bottom: 1px solid rgba(26, 16, 8, 0.45);
+  padding: clamp(5px, 0.7vh, 8px) 6px;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: clamp(0.66rem, min(0.8vw, 1.25vh), 0.78rem);
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.pull-quote cite {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.62rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tools-block {
+  width: 100%;
+}
+
+.tools-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tool-chip {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(0.58rem, 0.68vw, 0.66rem);
+  padding: 2px 6px;
+  border: 1px solid rgba(26, 16, 8, 0.55);
+  background: rgba(255, 250, 238, 0.45);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ══ RIGHT COLUMN: CHRONOLOGY, HONORS, CLASSIFIEDS ══ */
+.experience-block {
+  display: flex;
+  flex-direction: column;
+  flex: 1.15;
+  justify-content: space-between;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1;
+  gap: clamp(8px, 1.1vh, 14px);
+}
+
+.timeline-card {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 250, 238, 0.25);
+  border: 1px solid rgba(26, 16, 8, 0.22);
+  border-left: 2.5px solid var(--accent);
+  padding: clamp(6px, 0.85vh, 10px) 10px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+}
+
+.timeline-card:hover {
+  background: rgba(255, 250, 238, 0.58);
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.timeline-org {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.8rem, min(0.98vw, 1.5vh), 0.94rem);
+  font-weight: 900;
+}
+
+.timeline-period {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.62rem, 0.72vw, 0.7rem);
+  font-style: italic;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.timeline-role {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.68rem, 0.8vw, 0.76rem);
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.timeline-summary {
+  font-size: clamp(0.63rem, min(0.75vw, 1.18vh), 0.73rem);
+  line-height: 1.35;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.timeline-more {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.honors-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.55vh, 6px);
+}
+
+.honor-item {
+  font-size: clamp(0.63rem, min(0.75vw, 1.18vh), 0.73rem);
+  line-height: 1.34;
+  padding-left: 10px;
+  position: relative;
+}
+
+.honor-item::before {
+  content: '§';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.honor-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+}
+
+.honor-detail {
+  color: var(--ink-muted);
+}
+
+.correspondence-block {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.8vh, 9px);
+}
+
+.classifieds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.classified-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(5px, 0.65vh, 7px) 9px;
+  border: 1px solid var(--ink);
+  background: rgba(255, 250, 238, 0.42);
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.classified-card:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.classified-code {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.classified-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.68rem, 0.8vw, 0.76rem);
+  font-weight: 700;
+}
+
+.gazette-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(7px, 0.9vh, 10px) 14px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(0.7rem, 0.82vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.cv-cta {
+  width: 100%;
+}
+
+/* ══ COMPACT COLOPHON FOOTER ══ */
+.footer {
+  border-top: 3px double var(--ink);
+  padding: 4px clamp(14px, 2vw, 26px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(0.6rem, 0.72vw, 0.7rem);
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.footer-hint {
+  font-style: italic;
+}
+
+/* ══ IN-PAGE BULLETIN MODAL ══ */
+.bulletin-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 16, 8, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.bulletin-backdrop[hidden] {
+  display: none;
+}
+
+.bulletin-sheet {
+  width: 100%;
+  max-width: 660px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  padding: 22px 26px;
+}
+
+.bulletin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px double var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.bulletin-kicker {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.bulletin-close {
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 3px 9px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.bulletin-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bulletin-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.18;
+  margin-bottom: 6px;
+}
+
+.bulletin-subtitle {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.bulletin-summary {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.bulletin-section {
+  margin-bottom: 14px;
+}
+
+.bulletin-section-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+
+.bulletin-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  line-height: 1.48;
+}
+
+.bulletin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bulletin-note {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.bulletin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(26, 16, 8, 0.35);
+}
+
+/* ══ IPAD PORTRAIT (768px – 960px): STILL SINGLE VIEWPORT, 2-COLUMN BROADSHEET ══ */
+@media (max-width: 960px) and (min-width: 768px) {
+  .broadsheet {
+    grid-template-columns: 1.08fr 1px 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .col-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    border-bottom: 2px double var(--ink);
+    padding-bottom: 8px;
+  }
+
+  .portrait-frame {
+    height: 124px;
+    width: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .col-center .power-line,
+  .col-center .pull-quote {
+    display: none;
+  }
+
+  .col-center .tools-block {
+    grid-column: 1 / -1;
+  }
+
+  .col-divider:first-of-type {
+    display: none;
+  }
+
+  .col-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .col-divider:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .col-right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+/* ══ SMALL PHONES (< 768px): UNLOCK SCROLL UNTIL PHONE DESIGN IS DECIDED ══ */
+@media (max-width: 767px) {
+  html, body {
+    height: auto;
+  }
+
+  .desk {
+    height: auto;
+    overflow: visible;
+    padding: 8px;
+  }
+
+  .newspaper {
+    height: auto;
+    overflow: visible;
+  }
+
+  .content-wrap {
+    height: auto;
+    grid-template-rows: auto;
+  }
+
+  .broadsheet {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    overflow: visible;
+  }
+
+  .col-divider {
+    display: none;
+  }
+
+  .col {
+    overflow: visible;
+  }
+
+  .topbar-edition,
+  .masthead-meta-center,
+  .footer-hint {
+    display: none;
+  }
+}
